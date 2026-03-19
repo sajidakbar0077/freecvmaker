@@ -1,39 +1,32 @@
-import React, { useState } from 'react';
-import { View, Text, Pressable, ImageBackground } from 'react-native'
+import React from 'react';
+import { View, Text, Pressable } from 'react-native';
 import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
 import styles from '../style/style';
 
-const SelectionCard = ({title,details,iconName}) => {
-  const [checked, setChecked] = useState(false);
-  const toggle = () => setChecked(!checked);
+const SelectionCard = ({ title, details, iconName, onPress, isSelected }) => {
   return (
-
-     <Pressable
-      onPress={toggle}
-      style={[styles.card, checked && styles.cardChecked]}
+    <Pressable
+      onPress={onPress} // ✅ Single press handler
+      style={[styles.card, isSelected && styles.cardChecked]}
     >
-
-    <View style={styles.iconContainer}>
+      <View style={styles.iconContainer}>
         <View style={styles.iconCircle}>
-        <MaterialIcons name={iconName} size={24} color='#01D3F8' />
-      </View>
+          <MaterialIcons name={iconName} size={24} color='#01D3F8' />
+        </View>
       </View>
 
       <View style={styles.textContainer}>
-          <Text style={styles.title}>{title}</Text>
-         <Text style={styles.detailText}>
-          {details}
-        </Text>
+        <Text style={styles.title}>{title}</Text>
+        <Text style={styles.detailText}>{details}</Text>
       </View>
 
-     
-      <Pressable onPress={toggle} style={styles.checkboxContainer}>
-        <View style={[styles.box, checked && styles.checkedBox]}>
-          {checked && <Text style={styles.tick}>✓</Text>}
+      <View style={styles.checkboxContainer}>
+        <View style={[styles.box, isSelected && styles.checkedBox]}>
+          {isSelected && <Text style={styles.tick}>✓</Text>}
         </View>
-      </Pressable>
+      </View>
     </Pressable>
-  )
-}
+  );
+};
 
-export default SelectionCard
+export default SelectionCard;

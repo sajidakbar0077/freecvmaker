@@ -1,12 +1,12 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text, Animated, StyleSheet } from 'react-native';
 
-const GeneratingLoader = () => {
+const GeneratingLoader = ({ progress = 0 }) => {
   // Document animation
   const documentSlide = useRef(new Animated.Value(0)).current;
   const documentOpacity = useRef(new Animated.Value(0)).current;
   
-  // Progress bar
+  // Progress bar - controlled by prop
   const progressWidth = useRef(new Animated.Value(0)).current;
   
   // Typing indicator dots
@@ -30,6 +30,15 @@ const GeneratingLoader = () => {
       rotate: new Animated.Value(0),
     }))
   ).current;
+
+  // Update progress bar when progress prop changes
+  useEffect(() => {
+    Animated.timing(progressWidth, {
+      toValue: progress / 100,
+      duration: 300,
+      useNativeDriver: false,
+    }).start();
+  }, [progress]);
 
   useEffect(() => {
     // Document slide in animation
@@ -60,22 +69,6 @@ const GeneratingLoader = () => {
             useNativeDriver: true,
           }),
         ]),
-      ])
-    ).start();
-
-    // Progress bar animation
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(progressWidth, {
-          toValue: 1,
-          duration: 3000,
-          useNativeDriver: false,
-        }),
-        Animated.timing(progressWidth, {
-          toValue: 0,
-          duration: 0,
-          useNativeDriver: false,
-        }),
       ])
     ).start();
 
@@ -328,6 +321,7 @@ const GeneratingLoader = () => {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
+    width: '100%',
     backgroundColor: '#FFFFFF',
     justifyContent: 'center',
     alignItems: 'center',
@@ -460,12 +454,18 @@ const styles = StyleSheet.create({
     backgroundColor: '#E6F9FD',
     borderRadius: 3,
     overflow: 'hidden',
-    marginBottom: 20,
+    marginBottom: 12,
   },
   progressBar: {
     height: '100%',
     backgroundColor: '#01D3F8',
     borderRadius: 3,
+  },
+  progressText: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#01D3F8',
+    marginBottom: 12,
   },
   bottomText: {
     fontSize: 14,
@@ -474,4 +474,4 @@ const styles = StyleSheet.create({
   },
 });
 
-export default GeneratingLoader;;
+export default GeneratingLoader;

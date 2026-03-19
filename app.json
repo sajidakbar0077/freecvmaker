@@ -1,4 +1,7 @@
 {
   "name": "FreeCVMaker",
-  "displayName": "FreeCVMaker"
+  "displayName": "FreeCVMaker",
+    "react-native-google-mobile-ads": {
+    "android_app_id": "ca-app-pub-8201546963715274~1976394516"
+  }
 }

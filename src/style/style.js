@@ -6,20 +6,22 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     padding: 14,
-    marginVertical:10,
+  
     borderBottomWidth: 1,
     borderBottomColor: '#E5E7EB',
   },
-
+disableBtn:{
+  backgroundColor:"gray"
+},
   headerLeft: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
   },
   logoImage: {
-    width: 36,
-    height: 36,
-    borderRadius: 18,
+    width: 30,
+    height: 30,
+    // borderRadius: 18,
   },
 
   appTitle: {
@@ -80,6 +82,11 @@ const styles = StyleSheet.create({
     color: '#111827',
     fontSize: 16,
     fontWeight: '700',
+  },
+  rowWrap:{
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    flexWrap: 'wrap' 
   },
  card: {
   flexDirection: 'row',
@@ -160,6 +167,28 @@ headerTitle: {
   flex: 1,
   color: '#111827',
 },
+activityIndicator:{
+ flex: 1, 
+ justifyContent: 'center', 
+ alignItems: 'center' 
+},
+center:{
+  flex: 1, 
+  justifyContent: 'center',
+   alignItems: 'center',
+   padding: 16
+},
+errorMesg:{
+   color: 'red',
+    fontSize: 16, 
+   textAlign: 'center' 
+},
+errorBtn:{
+  marginTop: 16,
+   padding: 12, 
+   backgroundColor: '#06CFF9', 
+   borderRadius: 8 
+},
 footer: {
   backgroundColor: '#fff',   
   padding: 16,
@@ -174,6 +203,9 @@ footerButton: {
   paddingVertical: 10,
   borderRadius: 12,
   alignItems: 'center',
+  justifyContent:"center",
+  flexDirection:"row",
+  gap:10
 },
 
 footerButtonText: {
@@ -181,6 +213,48 @@ footerButtonText: {
   fontSize: 16,
   fontWeight: '700',
 },
+input: {
+  borderWidth: 1,
+  borderColor: 'E6F9FD',
+  borderRadius: 8,
+  paddingHorizontal: 10,
+  paddingVertical: 10,
+  backgroundColor: '#f9fafb',
+  fontSize: 14,
+  color: '#111827',
+},
+Cvcard: {
+    width: '100%',
+    backgroundColor: '#fff',
+    borderRadius: 16,
+    overflow: 'hidden',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 12,
+    elevation: 6,
+    marginBottom: 16,
+  },
+  CvselectedCard: {
+    borderWidth: 3,
+    borderColor: '#06CFF9', 
+  },
+  CvimageContainer: {
+    height: 220,
+    backgroundColor: '#f8f8f8',
+  },
+  Cvimage: {
+    width: '100%',
+    height: '100%',
+  },
+  Cvtitle: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#111827',
+    paddingHorizontal: 14,
+    paddingVertical: 14,
+    textAlign: 'center',
+  },
 
 })
 export default styles
